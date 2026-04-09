@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Local Odoo Instance Manager</title>
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+    <main class="app-shell">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">Thin local control plane</p>
+                <h1>Local Odoo Instance Manager</h1>
+                <p class="subtitle">
+                    Inspect runtime metadata, lock state, and manual lifecycle actions for local Odoo stacks.
+                </p>
+            </div>
+            <div class="header-actions">
+                <button id="refreshButton" class="primary-button" type="button">Refresh</button>
+            </div>
+        </header>
+
+        <section id="statusBanner" class="status-banner" hidden></section>
+        <section id="instanceGrid" class="instance-grid"></section>
+    </main>
+
+    <template id="instanceCardTemplate">
+        <article class="instance-card">
+            <div class="card-header">
+                <div>
+                    <h2 class="instance-name"></h2>
+                    <p class="instance-id"></p>
+                </div>
+                <span class="state-badge"></span>
+            </div>
+
+            <div class="metadata-block">
+                <h3>Tags</h3>
+                <div class="tag-list"></div>
+            </div>
+
+            <div class="metadata-grid">
+                <div>
+                    <span class="meta-label">Lock</span>
+                    <span class="lock-value"></span>
+                </div>
+                <div>
+                    <span class="meta-label">Holder</span>
+                    <span class="holder-value"></span>
+                </div>
+                <div>
+                    <span class="meta-label">Compose status</span>
+                    <span class="runtime-value"></span>
+                </div>
+                <div>
+                    <span class="meta-label">Compose</span>
+                    <span class="compose-value"></span>
+                </div>
+            </div>
+
+            <div class="metadata-block">
+                <h3>Commit metadata</h3>
+                <pre class="commit-block"></pre>
+            </div>
+
+            <div class="action-row">
+                <button data-action="up" type="button">Up</button>
+                <button data-action="restart" type="button">Restart</button>
+                <button data-action="down" type="button" class="danger-button">Down</button>
+            </div>
+        </article>
+    </template>
+
+    <script src="/app.js"></script>
+</body>
+</html>

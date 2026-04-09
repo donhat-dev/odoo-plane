@@ -1,0 +1,234 @@
+:root {
+    color-scheme: dark;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(circle at top, #1e293b, #0f172a 55%);
+    color: inherit;
+}
+
+.app-shell {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.eyebrow {
+    margin: 0 0 8px;
+    color: #38bdf8;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+.page-header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+.subtitle {
+    margin: 10px 0 0;
+    max-width: 640px;
+    color: #94a3b8;
+}
+
+.header-actions {
+    display: flex;
+    gap: 12px;
+}
+
+button {
+    border: none;
+    border-radius: 10px;
+    background: #334155;
+    color: #f8fafc;
+    padding: 10px 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    background: #475569;
+}
+
+button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.primary-button {
+    background: #0ea5e9;
+}
+
+.primary-button:hover {
+    background: #0284c7;
+}
+
+.danger-button {
+    background: #dc2626;
+}
+
+.danger-button:hover {
+    background: #b91c1c;
+}
+
+.status-banner {
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.status-banner[data-tone="success"] {
+    border-color: rgba(34, 197, 94, 0.4);
+    color: #bbf7d0;
+}
+
+.status-banner[data-tone="error"] {
+    border-color: rgba(248, 113, 113, 0.5);
+    color: #fecaca;
+}
+
+.status-banner[data-tone="warning"] {
+    border-color: rgba(250, 204, 21, 0.45);
+    color: #fde68a;
+}
+
+.instance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 18px;
+}
+
+.instance-card {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 18px;
+}
+
+.instance-name {
+    margin: 0;
+    font-size: 20px;
+}
+
+.instance-id {
+    margin: 6px 0 0;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.state-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.15);
+    color: #bae6fd;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.state-badge[data-state="running"],
+.state-badge[data-state="idle"] {
+    background: rgba(34, 197, 94, 0.16);
+    color: #bbf7d0;
+}
+
+.state-badge[data-state="stopped"] {
+    background: rgba(248, 113, 113, 0.16);
+    color: #fecaca;
+}
+
+.metadata-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.meta-label,
+.metadata-block h3 {
+    display: block;
+    color: #94a3b8;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+}
+
+.metadata-block {
+    margin-bottom: 18px;
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag-pill {
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(99, 102, 241, 0.22);
+    color: #c7d2fe;
+    font-size: 12px;
+}
+
+.commit-block {
+    margin: 0;
+    padding: 12px;
+    min-height: 112px;
+    overflow: auto;
+    border-radius: 12px;
+    background: rgba(2, 6, 23, 0.75);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+.action-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 720px) {
+    .app-shell {
+        padding-inline: 16px;
+    }
+
+    .page-header {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,17 @@
+{
+  "instances": [
+    {
+      "id": "odoo_18_local_dev",
+      "name": "Odoo 18 Local Dev",
+      "compose_file": "../docker-compose.yml",
+      "working_dir": "..",
+      "tags": ["workflow_automation", "hrm-odoo", "18EE", "queue"],
+      "repo_paths": {
+        "workflow_automation": "..",
+        "hrm-odoo": "C:/Users/ODOO/Documents/GitHub/hrm-odoo",
+        "18EE": "C:/Users/ODOO/Documents/GitHub/18EE-NS",
+        "queue": "C:/Users/ODOO/Documents/GitHub/queue"
+      }
+    }
+  ]
+}
